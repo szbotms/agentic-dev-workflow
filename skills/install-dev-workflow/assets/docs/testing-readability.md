@@ -1,7 +1,6 @@
 # Test Readability Guidelines
 
-Use these guidelines when adding or refactoring tests. The synchronization
-tests in `functions/test/synchronizer.test.ts` are the concrete example.
+Use these guidelines when adding or refactoring tests.
 
 ## Make each test read like a behavior scenario
 
@@ -20,14 +19,14 @@ tests in `functions/test/synchronizer.test.ts` are the concrete example.
 - Keep mutable test state inside the relevant `describe` suite, not at module
   scope. Initialize a fresh context in `beforeEach` and clear it in `afterEach`.
 - Make each Arrange helper establish one understandable fact, for example
-  `ArrangeLastCompletedFullSyncDate(...)`, `ArrangeCatalogVideos(...)`, or
-  `ArrangeYouTubeVideos(...)`.
+  `ArrangeInitialRunState(...)`, `ArrangeStoredRecords(...)`, or
+  `ArrangeExternalResponses(...)`.
 - Use data-fixture builders to create individual records. Avoid scenario
   factories that preassemble the state, fake responses, and behavior of an
   entire test; that hides the Arrange phase and makes scenarios harder to vary.
-- Call `ArrangeSynchronizer()` after its state and fake responses are arranged.
-  It should wire the prepared fakes to the system under test, not choose the
-  scenario's inputs for the test.
+- Call `ArrangeSystemUnderTest()` after its state and fake responses are
+  arranged. It should wire the prepared fakes to the system under test, not
+  choose the scenario's inputs for the test.
 - If tests share mutable suite state, do not run them concurrently. If
   concurrency is needed, give each test an isolated context.
 
@@ -36,7 +35,7 @@ tests in `functions/test/synchronizer.test.ts` are the concrete example.
 - For a simple operation, call the system under test directly in the test:
 
   ```ts
-  const result = await synchronizer.run();
+  const result = await service.run();
   ```
 
 - Keep unusual coordination visible. For example, an overlap test should make
@@ -48,13 +47,13 @@ tests in `functions/test/synchronizer.test.ts` are the concrete example.
 
 - Keep a simple, unique assertion inline.
 - Use named Assert helpers for repeated or multi-part domain outcomes, such as
-  `AssertFullSyncCompleted(...)` or `AssertCatalogReconciliation(...)`.
+  `AssertOperationCompleted(...)` or `AssertStateReconciled(...)`.
 - Pass expected values at the call site so the test still states what it
   expects. Helpers should group related checks, not choose expected values or
   hide which behavior the test covers.
 - Prefer behavior-focused checks over incidental fake internals. A helper may
-  check several related observable results together, such as a video becoming
-  available, a missing video becoming unavailable, and the reconciliation run
+  check several related observable results together, such as a record becoming
+  available, a missing record becoming unavailable, and the reconciliation run
   completing.
 
 ## Keep focused decision tests compact
