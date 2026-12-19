@@ -25,6 +25,9 @@ This repository contains the workflow as a self-contained installer skill:
 
 ## Install into another repository
 
+The main installation flow is agent-driven: add the installer skill to the
+target repository, then give your agent the prompt below.
+
 Prerequisites: a git repository, Node.js (for the installer script and OpenCode
 skills CLI), and network access when dependencies need to be installed. The
 installer can install missing dependencies itself:
@@ -34,7 +37,9 @@ installer can install missing dependencies itself:
 - the `grilling` and `grill-me` skills from
   [`mattpocock/skills`](https://github.com/mattpocock/skills).
 
-From the target repository root, add the installer skill to the project:
+### 1. Add the installer skill
+
+From the target repository root:
 
 ```sh
 npx skills add szbotms/agentic-dev-workflow \
@@ -42,16 +47,18 @@ npx skills add szbotms/agentic-dev-workflow \
   --agent opencode --project --copy --yes
 ```
 
-Then open the repository in OpenCode and tell your agent:
+### 2. Tell your agent:
 
-> **Tell your agent:**
->
-> Use the `install-dev-workflow` skill to install the agentic development
-> workflow in this repository. Run its checks, install missing OpenSpec and
-> grilling dependencies, confirm or supply this project's verification
-> commands, show me any file conflicts before overwriting them, apply the
-> workflow files, validate the schema, and report what changed. Do not modify
-> application code or commit changes.
+Open the repository in OpenCode and send this prompt:
+
+```text
+Use the install-dev-workflow skill to install the agentic development workflow
+in this repository. Run its checks, install missing OpenSpec and grilling
+dependencies, confirm or supply this project's verification commands, show me
+any file conflicts before overwriting them, apply the workflow files, validate
+the schema, and report what changed. Do not modify application code or commit
+changes.
+```
 
 The agent inspects the repository first, asks only about unresolved project
 details (most importantly the verification commands), then applies the
