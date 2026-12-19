@@ -25,45 +25,45 @@ This repository contains the workflow as a self-contained installer skill:
 
 ## Install into another repository
 
-The main installation flow is agent-driven: add the installer skill to the
-target repository, then give your agent the prompt below.
+### Tell your agent:
 
-Prerequisites: a git repository, Node.js (for the installer script and OpenCode
-skills CLI), and network access when dependencies need to be installed. The
-installer can install missing dependencies itself:
+Open the target repository in OpenCode and send this single prompt:
+
+```text
+Install the agentic development workflow from
+https://github.com/szbotms/agentic-dev-workflow into this repository.
+
+Fetch the repository into a temporary directory yourself and follow
+skills/install-dev-workflow/SKILL.md as the installation skill. Run its checks,
+install missing OpenSpec and grilling dependencies, confirm or supply this
+project's verification commands, show me any file conflicts before overwriting
+them, apply the workflow files, validate the schema, and report what changed.
+Do not modify application code or commit changes.
+```
+
+No prior local setup is required: the agent fetches the installer skill from
+GitHub itself. It inspects the repository first, asks only about unresolved
+project details (most importantly the verification commands), then applies the
+workflow. After installation, use `/plan <feature description>` in a new or
+reloaded OpenCode session.
+
+Prerequisites: a git repository, Node.js (for the bundled installer script and
+OpenCode skills CLI), and network access when dependencies need to be
+installed. The installer can install missing dependencies itself:
 
 - the OpenSpec CLI (`@fission-ai/openspec@1.10.0`, the version this workflow is
   tested with) and its OpenCode skills/commands;
 - the `grilling` and `grill-me` skills from
   [`mattpocock/skills`](https://github.com/mattpocock/skills).
 
-### 1. Add the installer skill
-
-From the target repository root:
+Optional: to keep the installer skill in the target repository for later
+checks or updates, add it once with the OpenCode skills CLI:
 
 ```sh
 npx skills add szbotms/agentic-dev-workflow \
   --skill install-dev-workflow \
   --agent opencode --project --copy --yes
 ```
-
-### 2. Tell your agent:
-
-Open the repository in OpenCode and send this prompt:
-
-```text
-Use the install-dev-workflow skill to install the agentic development workflow
-in this repository. Run its checks, install missing OpenSpec and grilling
-dependencies, confirm or supply this project's verification commands, show me
-any file conflicts before overwriting them, apply the workflow files, validate
-the schema, and report what changed. Do not modify application code or commit
-changes.
-```
-
-The agent inspects the repository first, asks only about unresolved project
-details (most importantly the verification commands), then applies the
-workflow. After installation, use `/plan <feature description>` in a new or
-reloaded OpenCode session.
 
 ## What gets installed
 
